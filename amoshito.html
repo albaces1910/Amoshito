@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Registro de Medicamentos</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background-color: #ffffff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        header {
+            text-align: center;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+        h1 {
+            color: #0056b3;
+            margin: 0;
+            font-size: 1.8em;
+        }
+        header p {
+            margin: 5px 0 0;
+            color: #666;
+            font-size: 0.9em;
+        }
+        .medicamento {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        .medicamento:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        h2 {
+            color: #333;
+            margin-top: 0;
+            margin-bottom: 8px;
+            font-size: 1.3em;
+        }
+        .instrucciones {
+            color: #555;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        .dosis {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+        }
+        .dosis label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 500;
+        }
+        .dosis input[type="checkbox"] {
+            width: 1.3em;
+            height: 1.3em;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+        footer {
+            text-align: center;
+            margin-top: 30px;
+        }
+        #resetButton {
+            background-color: #d9534f;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        #resetButton:hover {
+            background-color: #c9302c;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Registro Diario de Medicamentos</h1>
+            <p>Tratamiento para: Adan Gonzalez | Inicio: 10/09/2025</p>
+        </header>
+
+        <main>
+            <div class="medicamento">
+                <h2>Fluticasona o Budesonida</h2>
+                <p class="instrucciones">Aplicar 2 "pull" en cada fosa nasal.</p>
+                <div class="dosis">
+                    <label>
+                        <input type="checkbox" id="fluticasona-manana"> Mañana (Cada 12h)
+                    </label>
+                    <label>
+                        <input type="checkbox" id="fluticasona-noche"> Noche (Cada 12h)
+                    </label>
+                </div>
+            </div>
+
+            <div class="medicamento">
+                <h2>Cetirizina</h2>
+                <p class="instrucciones">Tomar 1 tableta en la noche (Duración: 60 noches).</p>
+                <div class="dosis">
+                    <label>
+                        <input type="checkbox" id="cetirizina-noche"> Dosis Nocturna
+                    </label>
+                </div>
+            </div>
+
+            <div class="medicamento">
+                <h2>Montelukast</h2>
+                <p class="instrucciones">Tomar 1 tableta al día (Duración: 60 días).</p>
+                <div class="dosis">
+                    <label>
+                        <input type="checkbox" id="montelukast-dia"> Dosis Diaria
+                    </label>
+                </div>
+            </div>
+
+            <div class="medicamento">
+                <h2>Lavados Nasales</h2>
+                <p class="instrucciones">Aplicar 20 cc de solución fisiológica en cada fosa nasal, <strong>solo si hay moco, congestión o alergia</strong>.</p>
+                <div class="dosis">
+                    <label>
+                        <input type="checkbox" id="lavado-manana"> Mañana (si fue necesario)
+                    </label>
+                    <label>
+                        <input type="checkbox" id="lavado-noche"> Noche (si fue necesario)
+                    </label>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <button id="resetButton">Reiniciar para un Nuevo Día</button>
+        </footer>
+    </div>
+
+    <script>
+        // Este script se asegura de que todo lo que marques se guarde y se cargue.
+        document.addEventListener('DOMContentLoaded', () => {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            const resetButton = document.getElementById('resetButton');
+
+            // 1. Cargar el estado guardado de los checkboxes al abrir la página.
+            function loadState() {
+                checkboxes.forEach(checkbox => {
+                    const storedValue = localStorage.getItem(checkbox.id);
+                    if (storedValue === 'true') {
+                        checkbox.checked = true;
+                    }
+                });
+            }
+
+            // 2. Guardar el estado de un checkbox automáticamente cuando haces clic en él.
+            function saveState(event) {
+                localStorage.setItem(event.target.id, event.target.checked);
+            }
+
+            // Asigna la función de guardado a cada checkbox.
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', saveState);
+            });
+
+            // 3. Funcionalidad del botón para borrar todo y empezar de cero.
+            resetButton.addEventListener('click', () => {
+                if (confirm('¿Estás seguro de que quieres desmarcar todos los medicamentos para empezar un nuevo día?')) {
+                    checkboxes.forEach(checkbox => {
+                        checkbox.checked = false;
+                        localStorage.removeItem(checkbox.id); // Limpia el estado guardado
+                    });
+                }
+            });
+
+            // Carga el estado inicial en cuanto la página esté lista.
+            loadState();
+        });
+    </script>
+
+</body>
+</html>
